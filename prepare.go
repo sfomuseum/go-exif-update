@@ -105,6 +105,8 @@ func PrepareTag(k string, v string) (any, error) {
 		switch v2.(type) {
 		case []byte, string:
 			return v2, nil
+		case uint16:
+			return []uint16{v2.(uint16)}, nil
 		case exifcommon.Rational:
 			return []exifcommon.Rational{v2.(exifcommon.Rational)}, nil
 		case exifcommon.SignedRational:

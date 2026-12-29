@@ -14,7 +14,7 @@ func TestSupportedTags(t *testing.T) {
 	}
 
 	// go run -mod vendor cmd/tags-supported/main.go | wc -l
-	expected_count := 161
+	expected_count := 246
 
 	supported_count := len(supported)
 
@@ -29,6 +29,8 @@ func TestIsSupported(t *testing.T) {
 	supported := []string{
 		"Artist",
 		"Make",
+		"Orientation",
+		"ISOSpeedRatings",
 		"SubSecTimeOriginal",
 		"SubjectDistance",
 	}
