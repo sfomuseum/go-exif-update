@@ -36,7 +36,6 @@ func init() {
 	UnsupportedTypes = []exifcommon.TagTypePrimitive{
 		// exifcommon.TypeRational,
 		// exifcommon.TypeSignedRational,
-		exifcommon.TypeShort,
 		exifcommon.TypeLong,
 		exifcommon.TypeSignedLong,
 		exifcommon.TypeUndefined,

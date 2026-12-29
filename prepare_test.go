@@ -7,6 +7,25 @@ import (
 	"testing"
 )
 
+func TestPrepareTagShort(t *testing.T) {
+	for _, want := range []uint16{0, 100, 65535} {
+		v, err := PrepareTag("ISOSpeedRatings", fmt.Sprint(want))
+		if err != nil {
+			t.Fatal(err)
+		}
+		values, ok := v.([]uint16)
+		if !ok || len(values) != 1 || values[0] != want {
+			t.Fatalf("Expected a single SHORT value %d, got %#v", want, v)
+		}
+	}
+
+	for _, invalid := range []string{"-1", "65536", "1.5", ""} {
+		if _, err := PrepareTag("ISOSpeedRatings", invalid); err == nil {
+			t.Errorf("Expected an error for SHORT value %q", invalid)
+		}
+	}
+}
+
 func TestPrepareDecimalGPSLatitudeTag(t *testing.T) {
 
 	ref := "N"

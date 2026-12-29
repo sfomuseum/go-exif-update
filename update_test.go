@@ -1,10 +1,46 @@
 package update
 
 import (
+	"bytes"
+	"github.com/dsoprea/go-exif/v3"
+	"github.com/dsoprea/go-exif/v3/common"
 	"io"
 	"os"
 	"testing"
 )
+
+func TestUpdateExifShort(t *testing.T) {
+	r, err := os.Open("fixtures/walrus.jpg")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Close()
+
+	var buf bytes.Buffer
+	err = PrepareAndUpdateExif(r, &buf, map[string]any{"Orientation": "6"})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	raw, err := exif.SearchAndExtractExif(buf.Bytes())
+	if err != nil {
+		t.Fatal(err)
+	}
+	tags, _, err := exif.GetFlatExifData(raw, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tag := range tags {
+		if tag.TagName == "Orientation" {
+			values, ok := tag.Value.([]uint16)
+			if tag.TagTypeId != exifcommon.TypeShort || !ok || len(values) != 1 || values[0] != 6 {
+				t.Fatalf("Unexpected Orientation tag: %s, %#v", tag.TagTypeName, tag.Value)
+			}
+			return
+		}
+	}
+	t.Fatal("Missing Orientation tag")
+}
 
 func TestUpdateExifStrings(t *testing.T) {
 
